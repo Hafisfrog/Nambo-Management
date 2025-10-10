@@ -1,0 +1,113 @@
+/* ===== Layout / Toolbar ===== */
+.health-layout { padding: 8px 0 16px; }
+
+.health-layout .section-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin: 8px 0 10px;
+}
+.health-layout .section-head h2 { margin: 0 0 6px 0; font-size: 20px; }
+.muted { color: #64748b; }
+
+.health-layout .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.health-layout .search-wrap {
+  display: flex; align-items: center; gap: 6px;
+  border: 1px solid #e2e8f0; padding: 6px 10px; border-radius: 10px; background: #fff;
+}
+.health-layout .search-wrap input { border: 0; outline: none; min-width: 220px; }
+.health-layout .date-wrap { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #64748b; }
+
+/* ===== Table Wrapper ===== */
+.table-wrap {
+  overflow-x: hidden;           /* กันสกรอลล์แนวนอน */
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 0 #f1f5f9 inset;
+}
+
+/* ===== Compact Table (พอดีหน้า) ===== */
+.table.compact {
+  table-layout: fixed;          /* ให้ยึดตาม <colgroup> ที่ JSX ตั้งไว้ */
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.table.compact thead th {
+  position: sticky; top: 0; z-index: 3;
+  background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+  padding: 8px 8px; white-space: nowrap; color: #0f172a; font-weight: 700;
+}
+
+.table.compact th, .table.compact td {
+  padding: 6px 8px; border-bottom: 1px solid #eef2f7; vertical-align: middle;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* === Sticky คอลัมน์ 1-2 (เลขที่ + ชื่อ) ===
+   NOTE: ต้องเท่ากับความกว้างใน <colgroup> ของ JSX:
+   col[0] = 80px (เลขที่)  → left: 0
+   col[1] = 220px (ชื่อ)   → left: 80px
+*/
+.table.compact td:nth-child(1), .table.compact thead th:nth-child(1) {
+  position: sticky; left: 0; z-index: 4; background: #fff;
+  box-shadow: 2px 0 0 #e5e7eb;
+}
+.table.compact td:nth-child(2), .table.compact thead th:nth-child(2) {
+  position: sticky; left: 80px; z-index: 4; background: #fff;   /* ← ให้ตรงกับ col[0] */
+  box-shadow: 2px 0 0 #e5e7eb;
+}
+.table.compact thead th:nth-child(1),
+.table.compact thead th:nth-child(2) { background: #f8fafc; }
+
+/* === Sticky ขวา (บันทึกเพิ่ม + ปุ่มบันทึก)
+   NOTE: ให้ตรงกับ <colgroup> ท้ายตาราง: col-notes ≈ 200px, col-save ≈ 100px
+*/
+.sticky-right-2 {               /* บันทึกเพิ่ม */
+  position: sticky; right: 100px; z-index: 2; background: #fff; /* 100 = ความกว้างคอลัมน์สุดท้าย */
+  box-shadow: -2px 0 0 #e5e7eb;
+}
+.sticky-right-1 {               /* ปุ่มบันทึก */
+  position: sticky; right: 0; z-index: 3; background: #fff;
+  box-shadow: -2px 0 0 #e5e7eb;
+}
+
+.table.compact .name {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* อินพุต/เซเล็กต์กระชับ */
+.table.compact select.abc {
+  width: 100%; height: 30px; padding: 2px 6px;
+  border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fbff;
+  text-align-last: center; font-size: 14px;
+}
+.table.compact input.num {
+  width: 100%; height: 30px; padding: 4px 6px;
+  border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fbff;
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+.table.compact input.note {
+  width: 100%; height: 30px; padding: 4px 6px;
+  border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fbff;
+}
+
+/* ปุ่มบันทึกเล็กลง */
+.table.compact .btn.small.primary { padding: 6px 10px; font-size: 12px; }
+
+/* ให้ main ยืด-หดได้ (กัน overflow) */
+.td-main { min-width: 0; overflow: hidden; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1280px) {
+  .health-layout .search-wrap input { min-width: 160px; }
+  /* ถ้าจอแคบมาก ปรับฟอนต์กับ padding ลงอีกนิด */
+  .table.compact { font-size: 13px; }
+  .table.compact th, .table.compact td { padding: 5px 6px; }
+}
+@media (max-width: 1024px) {
+  /* เปิดสกรอลล์แนวนอนเฉพาะจอเล็ก เพื่อไม่ให้บีบเกิน */
+  .table-wrap { overflow-x: auto; }
+}

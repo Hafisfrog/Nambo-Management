@@ -1,0 +1,250 @@
+/* =========================
+ * Attendance UI (cleaned)
+ * ========================= */
+
+/* ---------- Bulk tools near table ---------- */
+.table-head-actions{
+  display:flex; justify-content:space-between; align-items:center;
+  margin:8px 0 12px;
+}
+.table-head-actions .right-tools{ display:flex; gap:8px; }
+
+/* ---------- Status columns (pill + radios) ---------- */
+.col-pill{ width:130px; text-align:center; }
+.col-radio{ width:90px; text-align:center; }
+
+/* Check-all button in table head */
+.col-action{
+  width:100%; height:32px; padding:4px 8px;
+  border:1px solid var(--border); border-radius:8px;
+  background:#fff; cursor:pointer; font-size:13px;
+  transition:background .12s;
+}
+.col-action:hover{ background:#f7f7f9; }
+
+/* Radio item per row: fixed size, no jump */
+.seg-dot{
+  position:relative;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:64px; height:32px; line-height:1; font-weight:600;
+  border:1px solid var(--border); border-radius:20px;
+  background:#fff; user-select:none; cursor:pointer;
+  transition:background .12s, border-color .12s, box-shadow .12s;
+  white-space:nowrap;
+}
+.seg-dot input{ position:absolute; inset:0; opacity:0; pointer-events:none; }
+
+.seg-dot.active{ background:#f1f8ff; border-color:#cfe8ff; box-shadow:inset 0 0 0 2px rgba(14,165,233,.25); }
+.seg-dot[data-color="present"].active{ background:#ecfdf5; border-color:#bbf7d0; box-shadow:inset 0 0 0 2px rgba(16,185,129,.25); }
+.seg-dot[data-color="leave"].active  { background:#fff7ed; border-color:#fed7aa; box-shadow:inset 0 0 0 2px rgba(249,115,22,.25); }
+.seg-dot[data-color="absent"].active { background:#fef2f2; border-color:#fecaca; box-shadow:inset 0 0 0 2px rgba(239,68,68,.25); }
+
+/* ---------- Day chips (monthly card view) ---------- */
+.chip{ position:relative; }
+.chip.weekend{
+  background:#f3f0ff; border:1px dashed #d9ccff; color:#6b21a8;
+}
+.chip.weekend.present{ background:#ecfdf5; border-style:solid; border-color:#bbf7d0; }
+.chip.weekend.leave  { background:#fff7ed; border-style:solid; border-color:#fed7aa; }
+.chip.weekend.absent { background:#fef2f2; border-style:solid; border-color:#fecaca; }
+.chip.weekend.unset  { background:#f3f0ff; }
+.chip.weekend.unrecorded{ background:#f5f5f5; border-color:#e5e7eb; color:#64748b; }
+
+/* Small weekday badge on chip */
+.dow-badge{
+  position:absolute; top:4px; left:6px; pointer-events:none;
+  padding:2px 4px; border-radius:6px; opacity:.95;
+  font-size:10px; line-height:1; background:#eef2ff; color:#3730a3;
+}
+
+/* Legend chips for weekdays (optional) */
+.dow-chip{
+  display:inline-block; min-width:22px; padding:3px 6px; text-align:center;
+  border:1px solid #e5e7eb; border-radius:8px; font-size:12px;
+  background:#fff; color:#334155;
+}
+.dow-chip.weekend{ background:#f3f0ff; border-color:#d9ccff; color:#6b21a8; }
+
+/* ---------- Sheet view (monthly grid) ---------- */
+.sheet-wrap{
+  background:var(--panel, #fff);
+  border:1px solid var(--border, #e5e7eb);
+  border-radius:16px; overflow:auto;
+  box-shadow:var(--shadow, 0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.06));
+}
+
+.sheet-table{
+  width:max(100%, 900px);
+  border-collapse:separate; border-spacing:0;
+  font-size:13px;
+}
+
+.sheet-table thead th{
+  position:sticky; top:0; z-index:3;
+  background:#fbfcfe; padding:8px 6px; text-align:center;
+  border-bottom:1px solid var(--border, #e5e7eb);
+}
+
+.sheet-table tbody td{ border-bottom:1px solid var(--border, #e5e7eb); }
+
+/* Sticky left columns */
+.sticky-col{
+  position:sticky; left:0; z-index:4; background:#fff;
+  border-right:1px solid var(--border, #e5e7eb);
+}
+.sticky-col.no{ width:80px; text-align:center; }
+.sticky-col.name{ left:80px; z-index:4; min-width:220px; }
+
+/* Day header cells */
+.day-head{ min-width:28px; width:28px; }
+.day-head .dow{ font-size:10px; color:#64748b; line-height:1; }
+.day-head .dnum{ font-size:12px; font-weight:700; }
+.day-head.wk{ background:#f3f0ff; }
+
+/* Per-day status cells */
+.cell{
+  width:28px; height:28px; text-align:center;
+  border-right:1px solid #eef1f5;
+}
+.cell.unrec { background:#f5f6f9; }
+.cell.unset { background:#eef2f7; }
+.cell.present{ background:#34d39922; outline:1px solid #34d39955; }
+.cell.leave  { background:#fb923c22; outline:1px solid #fb923c66; }
+.cell.absent { background:#ef444422; outline:1px solid #ef444466; }
+.cell.wk     { background:linear-gradient(0deg,#f3f0ff,#f3f0ff), transparent; }
+
+/* Right sticky summary column */
+.sum-head{
+  position:sticky; right:0; z-index:3;
+  background:#fbfcfe; padding:8px 10px;
+}
+.sum{
+  position:sticky; right:0; z-index:2;
+  background:#fff; border-left:1px solid var(--border, #e5e7eb);
+  padding:6px 10px; white-space:nowrap;
+}
+.sum .dot{
+  display:inline-block; min-width:26px; padding:2px 6px;
+  border-radius:999px; margin-left:6px; text-align:center; font-weight:700;
+}
+.sum .dot.present{ background:#ecfdf5; color:#065f46; }
+.sum .dot.leave  { background:#fff7ed; color:#9a3412; }
+.sum .dot.absent { background:#fef2f2; color:#991b1b; }
+
+/* ---------- Color legend (boxes) ---------- */
+.legend-row{ font-size:13px; color:#475569; }
+.legend-item{ display:flex; align-items:center; gap:6px; }
+.legend-box{
+  width:20px; height:20px; border-radius:4px; display:inline-block;
+  border:1px solid #cbd5e1;
+}
+.legend-box.present{ background:#34d39922; border-color:#34d39955; }
+.legend-box.leave  { background:#fb923c22; border-color:#fb923c66; }
+.legend-box.absent { background:#ef444422; border-color:#ef444466; }
+.legend-box.unrec  { background:#f5f6f9;  border-color:#e2e8f0; }
+
+/* ของHealthHome */
+/* ---------- Responsive tweaks ---------- */
+/* คอลัมน์ย่อหัวข้อ (ไม่ทำให้กว้าง) */
+.grade-compact{
+  max-width: 240px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* แสดง 3 บรรทัดพอดี A/B/C */
+  line-clamp: 3; /* Standard property for compatibility */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+  line-height: 1.35;
+  font-size: 13px;
+  color: #334155;
+}
+.grade-compact .line{ margin: 2px 0; }
+.grade-compact .line.a{ color:#065f46; }   /* โทนเขียวอ่อน */
+.grade-compact .line.b{ color:#9a3412; }   /* โทนส้ม */
+.grade-compact .line.c{ color:#991b1b; }   /* โทนแดง */
+
+/* แถวรายละเอียดแบบขยาย */
+.grade-expand-row td{ padding: 12px 14px; }
+.grade-grid{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  gap: 10px;
+}
+.grade-item .label{
+  font-size:12px; color:#64748b; margin-bottom:6px;
+}
+.grade-item .pill{
+  display:inline-block; min-width:40px; text-align:center;
+  padding:6px 10px; border-radius:999px; font-weight:700;
+  border:1px solid #e5e7eb; background:#fff;
+}
+.grade-item .pill.A{ background:#ecfdf5; color:#065f46; border-color:#bbf7d0; }
+.grade-item .pill.B{ background:#fff7ed; color:#9a3412; border-color:#fed7aa; }
+.grade-item .pill.C{ background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+
+/* กล่องบันทึกเพิ่มเติม */
+.grade-item.note .note-box{
+  background:#f8fafc; border:1px solid #e2e8f0;
+  border-radius:10px; padding:10px; color:#334155;
+  white-space:pre-wrap;
+}
+
+/* responsive: แคบลงแล้วให้เหลือ 2–3 คอลัมน์ */
+@media (max-width: 1024px){
+  .grade-grid{ grid-template-columns: repeat(3, minmax(140px, 1fr)); }
+}
+@media (max-width: 640px){
+  .grade-grid{ grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+}
+
+.class-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ===== ปุ่ม All ในหัวตาราง ===== */
+.col-action {
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* สีเขียว: มา */
+.btn-green {
+  background-color: #22c55e; /* green-500 */
+}
+.btn-green:hover {
+  background-color: #16a34a; /* green-600 */
+}
+
+/* สีส้ม: ลา */
+.btn-orange {
+  background-color: #f97316; /* orange-500 */
+}
+.btn-orange:hover {
+  background-color: #ea580c; /* orange-600 */
+}
+
+/* สีแดง: ขาด */
+.btn-red {
+  background-color: #ef4444; /* red-500 */
+}
+.btn-red:hover {
+  background-color: #dc2626; /* red-600 */
+}
+
+
+
+

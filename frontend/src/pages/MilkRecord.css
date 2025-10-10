@@ -1,0 +1,104 @@
+/* ===== Milk Monthly – sheet look & feel (ให้เหมือนสรุปแปรงฟัน) ===== */
+
+/* แถบเครื่องมือ */
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 10px}
+.section-head h2,.section-head h3{margin:0 0 6px 0}
+.muted{color:#64748b}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools-inline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tools-inline .search-wrap{flex:1 1 200px;max-width:240px;display:flex;align-items:center;gap:6px}
+.search-wrap{display:flex;align-items:center;gap:6px;border:1px solid #e2e8f0;padding:6px 10px;border-radius:10px;background:#fff}
+.search-wrap input{border:0;outline:none;min-width:220px}
+.date-wrap{display:flex;align-items:center;gap:6px;font-size:13px;color:#64748b}
+
+/* ตัวชีต */
+.milk-sheet.sheet-wrap{
+  overflow:auto;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(15,23,42,.06);
+  border:1px solid #e2e8f0;
+}
+.milk-sheet .sheet-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  table-layout:fixed;              /* ขนาดคอลัมน์คงที่ */
+  font-size:14px;
+}
+
+/* หัวตารางติดบน */
+.milk-sheet .sheet-table thead th{
+  position:sticky; top:0; z-index:3;
+  background:#f8fafc;
+  border-bottom:1px solid #e2e8f0;
+  padding:8px 10px;
+}
+
+/* คอลัมน์ซ้ายติด */
+.milk-sheet .sheet-table .sticky-col{
+  position:sticky; left:0; z-index:2; background:#fff;
+  border-right:1px solid #eef2f7;
+}
+.milk-sheet .sheet-table .sticky-col.no{
+  left:0; width:80px; min-width:80px; max-width:80px; text-align:center;
+}
+.milk-sheet .sheet-table .sticky-col.name{
+  left:80px; width:260px; min-width:260px; max-width:260px;
+}
+
+/* คอลัมน์วัน (หัว) แสดงเลขวัน */
+.milk-sheet .sheet-table th.day-head{
+  text-align:center;
+  width:40px; min-width:40px; max-width:40px;
+}
+.milk-sheet .sheet-table th.day-head .dow{
+  font-size:12px; color:#64748b; line-height:1.1;
+}
+.milk-sheet .sheet-table th.day-head .dnum{
+  font-weight:700; line-height:1.1;
+}
+
+/* คอลัมน์รวมด้านขวา */
+.milk-sheet .sheet-table th.sum-head{
+  text-align:center; width:80px; min-width:80px; max-width:80px;
+}
+.milk-sheet .sheet-table td.sum{
+  text-align:center; white-space:nowrap;
+}
+.milk-sheet .sheet-table td.sum .dot{
+  display:inline-block; font-weight:700; font-size:13px;
+  padding:2px 8px; border-radius:999px; margin:0 4px;
+  background:#f1f5f9; color:#0f172a;
+}
+.milk-sheet .sheet-table td.sum .dot.present{ background:#ecfdf5; color:#047857; } /* ดื่ม */
+.milk-sheet .sheet-table td.sum .dot.absent { background:#fef2f2; color:#b91c1c; } /* ไม่ดื่ม */
+
+/* เซลล์สถานะต่อวัน */
+.milk-sheet .sheet-table td.cell{
+  height:28px; text-align:center; vertical-align:middle;
+  border-right:1px solid #f3f4f6;
+}
+.milk-sheet .sheet-table td.cell.unrec   { background:#f8fafc; } /* ยังไม่บันทึก */
+.milk-sheet .sheet-table td.cell.unset   { background:#ffffff; }
+.milk-sheet .sheet-table td.cell.present { background:#eafff3; } /* ดื่ม = เขียวอ่อน */
+.milk-sheet .sheet-table td.cell.absent  { background:#ffecec; } /* ไม่ดื่ม = แดงอ่อน */
+
+/* แถว/ช่องทั่วไป */
+.milk-sheet .sheet-table th,
+.milk-sheet .sheet-table td{
+  padding:6px 8px;
+  border-bottom:1px solid #eef2f7;
+  vertical-align:middle;
+}
+
+/* legend บนสุด */
+.legend-row{display:flex;align-items:center;gap:16px;margin:6px 0 8px}
+.legend-item{display:inline-flex;align-items:center;gap:8px;color:#334155}
+.legend-box{width:18px;height:12px;border-radius:4px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(15,23,42,.06)}
+.legend-box.present{background:#eafff3}
+.legend-box.absent {background:#ffecec}
+.legend-box.unrec  {background:#f8fafc}
+
+/* กัน style .table เดิมมากวนชีต */
+.table .sheet-table, .sheet-table .table { all: unset; }

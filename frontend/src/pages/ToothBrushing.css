@@ -1,0 +1,194 @@
+.tb-layout { padding: 8px 0 16px; }
+.tb-layout .section-head {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  margin:8px 0 10px;
+}
+.tb-layout .section-head h2 { margin:0 0 6px 0; font-size:20px; }
+.muted { color:#64748b; }
+
+.tb-layout .tools { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.tb-layout .search-wrap{ display:flex; align-items:center; gap:6px; border:1px solid #e2e8f0; padding:6px 10px; border-radius:10px; background:#fff; }
+.tb-layout .search-wrap input{ border:0; outline:none; min-width:220px; }
+
+.tb-layout .date-wrap{ display:flex; flex-direction:column; gap:6px; font-size:13px; color:#64748b; }
+
+.days{ display:flex; align-items:center; gap:8px; }
+.day-strip{ display:flex; gap:4px; max-width:520px; overflow:auto; padding:2px; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0; }
+.day{ min-width:32px; height:32px; border:0; border-radius:6px; cursor:pointer; background:#fff; }
+.day.active{ background:#3b82f6; color:#fff; }
+
+.table-wrap { overflow:auto; background:#fff; border:1px solid #e2e8f0; border-radius:12px; }
+.table{ width:100%; border-collapse:separate; border-spacing:0; font-size:14px; }
+.table thead th{ position:sticky; top:0; background:#f8fafc; z-index:1; border-bottom:1px solid #e2e8f0; padding:8px 10px; }
+.table th, .table td{ padding:6px 8px; border-bottom:1px solid #eef2f7; vertical-align:middle; }
+
+.td-main { min-width:0; overflow:auto; }
+/* ====== Monthly responsive cards (no horizontal scroll) ====== */
+:root{
+  --present:#16a34a;
+  --absent:#ef4444;
+  --muted:#64748b;
+  --chip-bg:#e5e7eb;
+  --chip-border:#d1d5db;
+}
+
+.month-cards{
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 720px){
+  .month-cards{
+    grid-template-columns: 1fr 1fr; /* สองคอลัมน์บนจอใหญ่ */
+  }
+}
+@media (min-width: 1200px){
+  .month-cards{
+    grid-template-columns: 1fr 1fr 1fr; /* สามคอลัมน์ */
+  }
+}
+
+.month-card{
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.03);
+}
+
+.card-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.card-head .who .no{
+  font-size: 12px; color: var(--muted);
+}
+.card-head .who .name{
+  font-weight: 700;
+}
+.card-head .summary{
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.card-head .summary .sum{
+  font-size: 12px; padding: 4px 8px; border-radius: 999px; border: 1px solid #e2e8f0;
+}
+.card-head .summary .sum.present{ background: rgba(22,163,74,.12); color:#065f46; border-color: rgba(22,163,74,.25); }
+.card-head .summary .sum.absent{  background: rgba(239,68,68,.12); color:#7f1d1d; border-color: rgba(239,68,68,.25); }
+.card-head .summary .sum.muted{   background: #f8fafc; color:#475569; }
+
+/* กริดวัน: auto-fill เพื่อให้พอดีกว้างหน้าจอ */
+.month-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 6px;
+}
+
+/* ชิปวัน: แสดงเลขวันข้างใน, สีตามสถานะ, ขนาดเล็กเพื่อใส่ได้เยอะ */
+.chip{
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  user-select: none;
+}
+.chip.present{ background: var(--present); border-color: var(--present); color:#fff; }
+.chip.absent{  background: var(--absent);  border-color: var(--absent);  color:#fff; }
+.chip.unset{   background: #f1f5f9; color:#0f172a; }
+.chip.unrecorded{ background: #fff; color:#475569; border-style: dashed; }
+
+.legend-row{
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.legend-item{ display: inline-flex; align-items:center; gap:6px; font-size: 12px; color:#475569; }
+
+.empty{
+  padding: 24px; text-align: center; color: #94a3b8;
+}
+
+/* กล่องเลือกวัน */
+.days{
+  display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+}
+.month-label{
+  color:#0f172a; font-weight:700; background:#fff;
+  border:1px solid var(--border); border-radius:10px;
+  padding:8px 12px;
+}
+
+/* แถบปุ่มวัน: สวย นิ่ง เลื่อนข้างได้ */
+.day-strip{
+  display:flex; gap:8px; padding:8px;
+  background:#ffffff; border:1px solid var(--border);
+  border-radius:12px; box-shadow: var(--shadow);
+  overflow:auto;
+  scroll-behavior:smooth;
+  max-width:min(100%, 720px);
+}
+/* ซ่อนสกอลบาร์แนวนอนแบบเนียนๆ */
+.day-strip::-webkit-scrollbar{ height:8px }
+.day-strip::-webkit-scrollbar-thumb{ background:#e5e7eb; border-radius:8px }
+
+/* ปุ่มวัน */
+.day{
+  min-width:42px; height:36px;
+  border-radius:10px; border:1px solid #e5e7eb;
+  background:#f8fafc; color:#0f172a; font-weight:600;
+  display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:.15s background, .15s border-color, .15s color, .15s transform;
+}
+.day:hover{ background:#eef2ff; border-color:#c7d2fe; }
+.day:active{ transform: translateY(1px); }
+
+/* เสาร์อาทิตย์ */
+.day.weekend{
+  background:#f6f0ff; border-color:#e3d7ff; color:#6b21a8;
+}
+
+/* วันที่เลือก */
+.day.active{
+  background:#2563eb; border-color:#1d4ed8; color:#fff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.18) inset;
+}
+/* active + weekend ยังเป็นธีมฟ้า เพื่อเน้นว่าถูกเลือก */
+.day.active.weekend{
+  background:#1d4ed8; border-color:#1e40af; color:#fff;
+}
+/* แถบเดือน+วัน แบบคอมแพ็ค */
+.daybar{
+  display:flex; align-items:center; gap:10px;
+  background:#fff; border:1px solid var(--border);
+  border-radius:12px; box-shadow:var(--shadow);
+  padding:8px 10px; overflow:hidden;
+}
+
+/* ปุ่มชิปเดือน */
+.month-chip{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 12px; border:1px solid var(--border);
+  background:#f8fafc; border-radius:10px; cursor:pointer;
+  font-weight:700; white-space:nowrap;
+}
+.month-chip:hover{ background:#eef2ff; border-color:#c7d2fe; }
+
+/* input month แบบซ่อน แต่เรียก picker ได้ */
+.month-native{
+  position:absolute; opacity:0; width:0; height:0; pointer-events:none;
+}
+
+/* แถบวันเลื่อนข้าง */
+.days-scroll{
+  display:flex; gap:8px; flex:1 1 auto;
+  overflow:auto; padding:2px;
+  scroll-behavior:smooth;
+}
+.days-scroll::-webkit-scrollbar{ height:8px; }
+.days-scroll::-webkit-scrollbar-thumb{ background:#e5e7eb; border-radius:8px; }
+
+/* ใช้คลาส .day, .day.weekend, .day.active เดิมของคุณได้เลย */
+

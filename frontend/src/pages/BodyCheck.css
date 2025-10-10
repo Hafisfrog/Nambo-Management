@@ -1,0 +1,71 @@
+/* ปุ่มวิทยุ ABC ดูเป็น pill กดง่าย */
+.abc-radio {
+  display: inline-flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+}
+.abc-radio input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.abc-radio .pill {
+  min-width: 30px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  border: 1px solid #e5e7eb;
+  color: #334155;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* สีพื้นฐานแต่ละตัวเลือก */
+.abc-radio .r-A       { border-color:#86efac; color:#166534; }
+.abc-radio .r-B       { border-color:#fed7aa; color:#9a3412; }
+.abc-radio .r-C       { border-color:#fecaca; color:#991b1b; }
+.abc-radio .r-none    { border-color:#e5e7eb; color:#64748b; }
+
+/* ขณะ active */
+.abc-radio .r-A.active    { background:#dcfce7; }
+.abc-radio .r-B.active    { background:#ffedd5; }
+.abc-radio .r-C.active    { background:#fee2e2; }
+.abc-radio .r-none.active { background:#f8fafc; }
+
+/* hover ให้รู้สึกกดได้ */
+.abc-radio .pill:hover { box-shadow: 0 0 0 2px rgba(148,163,184,.2) inset; }
+/* radio แนวตั้ง */
+.abc-radio.vertical {
+  display: flex;
+  flex-direction: column; /* ทำให้เรียง A B C – ลงแนวตั้ง */
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+}
+
+.abc-radio.vertical .pill {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 22px;
+  font-size: 12px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+}
+
+.abc-radio.vertical .r-A.active { background:#dcfce7; border-color:#86efac; color:#166534; }
+.abc-radio.vertical .r-B.active { background:#ffedd5; border-color:#fed7aa; color:#9a3412; }
+.abc-radio.vertical .r-C.active { background:#fee2e2; border-color:#fecaca; color:#991b1b; }
+.abc-radio.vertical .r-none.active { background:#f8fafc; border-color:#cbd5e1; color:#64748b; }
+
+.abc-radio.vertical .pill:hover {
+  box-shadow: 0 0 0 2px rgba(148,163,184,.2) inset;
+}
